@@ -1,2 +1,4 @@
 __pycache__
-lab2_results.txt
+*.txt
+*.png
+*.pyc
