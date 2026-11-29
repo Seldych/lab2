@@ -18,6 +18,7 @@ from methods import (conjugate_gradients, cyclic_coordinate_descent,
                      hooke_jeeves, newton_method, random_search,
                      regular_simplex, steepest_descent)
 from utils import EvalTracker
+from test_functions import get_test_func
 
 # Та же точность, что и в main.py — для согласованности сравнения
 LINE_SEARCH_TOL = 1e-6
@@ -70,15 +71,7 @@ def get_ravine_func(a):
     return func, grad, hess
 
 
-def get_test_func_3():
-    """Тестовая функция №3"""
-    func = lambda x: 254 * x[0]**2 + 506 * x[0] * x[1] + 254 * x[1]**2 + 50 * x[0] - 130 * x[1] + 111
-    grad = lambda x: np.array([508 * x[0] + 506 * x[1] + 50, 506 * x[0] + 508 * x[1] - 130])
-    hess = lambda x: np.array([[508, 506], [506, 508]])
-    return func, grad, hess
-
-
-def run_task4():
+def run_task4(ravine_a=250, test_func_number=3):
     """Задание 4: сравнительный анализ алгоритмов оптимизации"""
     print("\n" + "=" * 50)
     print("ЗАДАНИЕ 4: Сравнение эффективности методов")
@@ -86,8 +79,8 @@ def run_task4():
 
     # Настройки тестов
     tests = [
-        ("Овражная функция (a=250)", get_ravine_func(250), np.array([1.0, 1.0])),
-        ("Тестовая функция №3", get_test_func_3(), np.array([0.0, 0.0]))
+        (f"Овражная функция (a={ravine_a})", get_ravine_func(ravine_a), np.array([1.0, 1.0])),
+        (f"Тестовая функция №{test_func_number}", get_test_func(test_func_number), np.array([0.0, 0.0])),
     ]
 
     results = {}  # Для хранения траекторий (для графика)

@@ -1,0 +1,9 @@
+[project]
+name = "lab2-optimization"
+version = "1.0.0"
+description = "Лабораторная работа №2: методы минимизации функций многих переменных"
+requires-python = ">=3.8"
+dependencies = [
+    "numpy>=1.20.0",
+    "matplotlib>=3.5.0",
+]

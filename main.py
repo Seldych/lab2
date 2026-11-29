@@ -17,6 +17,7 @@ from methods import (conjugate_gradients, cyclic_coordinate_descent,
 from task4 import run_task4
 from task5 import run_task5
 from task6 import run_task6
+from test_functions import get_test_func, exact_minimum
 
 # Единая точность одномерного поиска для заданий 2, 3, 4
 LINE_SEARCH_TOL = 1e-6
@@ -97,29 +98,19 @@ def run_task2():
 
 
 # --- Задание 3: Тестовая функция №3 ---
-def get_test_func_3():
-    # f(x) = 254*x1^2 + 506*x1*x2 + 254*x2^2 + 50*x1 - 130*x2 + 111
-    func = lambda x: 254 * x[0]**2 + 506 * x[0] * x[1] + 254 * x[1]**2 + 50 * x[0] - 130 * x[1] + 111
-    grad = lambda x: np.array([508 * x[0] + 506 * x[1] + 50, 506 * x[0] + 508 * x[1] - 130])
-    hess = lambda x: np.array([[508, 506], [506, 508]])
-    return func, grad, hess
-
-
-def run_task3():
+def run_task3(func_number=3):
     print("\n" + "=" * 50)
-    print("ЗАДАНИЕ 3: Тестовая функция №3")
+    print(f"ЗАДАНИЕ 3: Тестовая функция №{func_number}")
     print("=" * 50)
-    func, grad, hess = get_test_func_3()
-    tracker = EvalTracker(func, grad, hess)
+    func, grad, hess = get_test_func(func_number)
     x0 = np.array([0.0, 0.0])
 
     # Точное решение (аналитически: grad = 0 => x1 ≈ 0.88, x2 ≈ -1.14)
-    x_exact = np.linalg.solve(np.array([[508, 506], [506, 508]]), np.array([-50, 130]))
+    x_exact = exact_minimum(func_number)
 
     for name, method in METHODS.items():
         tracker = EvalTracker(func, grad, hess)
         result = method(tracker, x0, **build_kwargs(name, 1e-3))
-
         error = np.linalg.norm(result.x - x_exact)
         total_calls = tracker.f_evals + tracker.g_evals + tracker.h_evals
         print(f"{name:25} | x*: {result.x} | Ошибка: {error:.2e} | "
@@ -159,8 +150,8 @@ if __name__ == "__main__":
 
             # Запускаем все задания
             run_task2()
-            run_task3()
-            run_task4()
+            run_task3()  # сигнатура run_task3(N), где N номер тестовой фунции
+            run_task4()  # сигнатура rum_task4(A, N), где A коэффициент a=250, N номер функции
             run_task5()
             run_task6()
 

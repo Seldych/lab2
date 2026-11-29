@@ -1,4 +1,33 @@
-__pycache__
-*.txt
-*.png
-*.pyc
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# --- Виртуальное окружение ---
+.venv/
+venv/
+env/
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Результаты выполнения (генерируются при запуске) ---
+lab2_results.txt
+task4_convergence.png
+task5_accuracy.png
+task6_himmelblau.png
